@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Indulge in premium baked delights and signature African platters at Raisins Bakery and Restaurant. Order online for swift delivery.">
+  <meta name="theme-color" content="#0A0A0A">
+  <title>Raisins Bakery & Restaurant | Premium Food & Bakery</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Remix Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Screen Overlay -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-container">
+      <img src="https://res.cloudinary.com/dnciovhw0/image/upload/v1781156921/imageedit_2_8486706764_xmb10l.png" alt="Raisins Bakery Logo" class="loader-logo">
+      <div class="spinner"></div>
+      <p class="loader-text">Preparing the menu...</p>
+    </div>
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo-wrapper">
+        <img src="https://res.cloudinary.com/dnciovhw0/image/upload/v1781156921/imageedit_2_8486706764_xmb10l.png" alt="Raisins Logo" class="restaurant-logo-header">
+        <span class="brand-name">Raisins</span>
+      </div>
+      <div class="cart-trigger" id="cart-nav-btn" aria-label="View Cart">
+        <i class="ri-shopping-bag-3-line"></i>
+        <span class="cart-badge hidden" id="cart-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Hero Block Overlayed with Branding -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-logo-box">
+        <img src="https://res.cloudinary.com/dnciovhw0/image/upload/v1781156921/imageedit_2_8486706764_xmb10l.png" alt="Raisins Restaurant Logo" class="hero-logo">
+      </div>
+      <h1 class="hero-title">Raisins Bakery & Restaurant</h1>
+      <p class="hero-subtitle">Premium artisanal bakery & smoky African delicacies crafted with precision.</p>
+      <div class="hero-actions">
+        <a href="#menu-catalog" class="btn btn-primary btn-hero">
+          <i class="ri-restaurant-2-line"></i> View Menu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <main class="content-wrapper">
+
+    <!-- Search & Categories Section -->
+    <section class="menu-controls" id="menu-catalog">
+      <div class="search-bar-container">
+        <i class="ri-search-2-line search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search for deliciousness..." aria-label="Search menu items">
+        <button id="clear-search-btn" class="clear-search-btn hidden" aria-label="Clear Search">
+          <i class="ri-close-circle-fill"></i>
+        </button>
+      </div>
+
+      <!-- Categories Pills (Horizontal Scrollable Layout) -->
+      <div class="categories-scroll-wrapper">
+        <div class="categories-container" id="categories-container" role="tablist">
+          <button class="category-pill active" data-category="All" role="tab" aria-selected="true">All Items</button>
+          <!-- Categories will be dynamically injected here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Catalog Grid (Text-Driven Cards) -->
+    <section class="catalog-section">
+      <h2 class="section-title">Our Menu</h2>
+      <div class="menu-grid" id="menu-grid">
+        <!-- Text-driven cards populated by app.js -->
+        <div class="menu-placeholder-cards">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order & Cart Section -->
+    <section class="cart-section" id="cart-section">
+      <div class="section-header-row">
+        <h2 class="section-title"><i class="ri-shopping-cart-2-line"></i> Your Order</h2>
+        <span class="cart-items-counter" id="cart-summary-qty">0 items</span>
+      </div>
+
+      <!-- Cart Empty State -->
+      <div class="cart-empty-state" id="cart-empty-state">
+        <i class="ri-shopping-bag-line empty-icon"></i>
+        <p class="empty-title">Your cart is empty</p>
+        <p class="empty-subtitle">Select some premium meals above to begin your feast.</p>
+        <a href="#menu-catalog" class="btn btn-secondary btn-sm">Explore Menu</a>
+      </div>
+
+      <!-- Cart Full State -->
+      <div class="cart-items-container hidden" id="cart-content-wrapper">
+        <!-- List of ordered items -->
+        <div class="cart-list" id="cart-list"></div>
+
+        <!-- Divider -->
+        <hr class="section-divider">
+
+        <!-- Checkout Form & Dynamic Shipping Engine -->
+        <div class="checkout-form-container">
+          <h3 class="form-title">Delivery Details</h3>
+          <form id="checkout-form" onsubmit="event.preventDefault();">
+            <div class="form-group">
+              <label for="customer-name">Full Name <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="ri-user-3-line input-icon"></i>
+                <input type="text" id="customer-name" placeholder="John Doe" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="delivery-zone">Delivery Neighborhood <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="ri-map-pin-2-line input-icon"></i>
+                <select id="delivery-zone" required>
+                  <option value="" disabled selected>Select your neighborhood...</option>
+                  <!-- Populated by app.js from tab 2 of Google Sheets -->
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="delivery-address">Street Address <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="ri-home-4-line input-icon"></i>
+                <textarea id="delivery-address" rows="3" placeholder="Apartment, building, block, and street description..." required></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Summary & Totals -->
+        <div class="order-summary-box">
+          <div class="summary-row">
+            <span>Basket Subtotal</span>
+            <span id="summary-subtotal">₦0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span id="summary-delivery">₦0.00</span>
+          </div>
+          <hr class="summary-divider">
+          <div class="summary-row grand-total-row">
+            <span>Grand Total</span>
+            <span id="summary-grand-total" class="grand-total-amount">₦0.00</span>
+          </div>
+        </div>
+
+        <!-- Checkout Action Button -->
+        <button type="button" class="btn btn-accent btn-block btn-checkout" id="whatsapp-order-btn">
+          <i class="ri-whatsapp-line"></i> SEND ORDER TO WHATSAPP
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dynamic Customization Bottom Sheet Modal -->
+  <div class="modal-overlay" id="modal-overlay"></div>
+  <div class="bottom-sheet" id="customization-modal" aria-hidden="true" role="dialog">
+    <!-- Top Decorative Banner -->
+    <div class="bottom-sheet-banner" style="background-image: url('https://res.cloudinary.com/dnciovhw0/image/upload/v1781156928/ChatGPT_Image_Jun_6_2026_04_35_11_PM_vies6n.png');">
+      <div class="banner-gradient"></div>
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close customizer">
+        <i class="ri-close-line"></i>
+      </button>
+      <div class="handle-bar"></div>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="bottom-sheet-content">
+      <div class="item-header">
+        <div>
+          <span class="item-badge" id="modal-item-category">Category</span>
+          <h3 class="modal-item-title" id="modal-item-title">Signature Platter</h3>
+        </div>
+        <div class="modal-item-base-price" id="modal-item-base-price">₦0.00</div>
+      </div>
+      
+      <p class="modal-item-description" id="modal-item-description">Legendary description of premium culinary craftsmanship.</p>
+
+      <!-- Scrollable Customization Groups -->
+      <div class="customization-scroll-body">
+        
+        <!-- Portion Size Selector (Radio Buttons) -->
+        <div class="custom-group" id="size-group-container">
+          <h4 class="custom-group-title">Select Portion Size <span class="required">*</span></h4>
+          <div class="radio-selector-list" id="modal-sizes-list">
+            <!-- Populated dynamically: Portion Size Radios -->
+          </div>
+        </div>
+
+        <!-- Custom Protein Selector (Horizontal Scroll Chips) -->
+        <div class="custom-group" id="protein-group-container">
+          <h4 class="custom-group-title">Choose Protein Addition <span class="status-msg">(Select One)</span></h4>
+          <div class="protein-scroll-wrapper">
+            <div class="protein-list" id="modal-proteins-list">
+              <!-- Populated dynamically: Protein Chips -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Extra Toppings List with Addition Increments -->
+        <div class="custom-group" id="topping-group-container">
+          <h4 class="custom-group-title">Add Extra Toppings <span class="status-msg">(Optional)</span></h4>
+          <div class="toppings-list" id="modal-toppings-list">
+            <!-- Populated dynamically: Toppings list with '+' / '-' -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sticky Bottom Total & Control Widget -->
+      <div class="bottom-sheet-footer">
+        <div class="footer-left">
+          <span class="footer-price-label">Subtotal</span>
+          <span class="footer-calculated-price" id="modal-calculated-price">₦0.00</span>
+        </div>
+        
+        <div class="footer-right">
+          <!-- Quantity Counter Widget -->
+          <div class="qty-widget">
+            <button class="qty-btn" id="modal-qty-minus" aria-label="Decrease quantity">
+              <i class="ri-subtract-line"></i>
+            </button>
+            <span class="qty-value" id="modal-qty-value">1</span>
+            <button class="qty-btn" id="modal-qty-plus" aria-label="Increase quantity">
+              <i class="ri-add-line"></i>
+            </button>
+          </div>
+
+          <!-- Add Button -->
+          <button class="btn btn-primary" id="modal-add-to-cart-btn">
+            Add to Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Center -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Main JS Script -->
+  <script src="app.js"></script>
+</body>
+</html>
