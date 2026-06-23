@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="Indulge in premium baked delights and signature African platters at Raisins Bakery and Restaurant. Order online for swift delivery.">
-  <meta name="theme-color" content="#0A0A0A">
-  <title>Raisins Bakery & Restaurant | Premium Food & Bakery</title>
+  <meta name="description" content="Indulge in premium catering and signature African platters at Memoriz Catering. Order online for swift custom catering and snacks.">
+  <meta name="theme-color" content="#96282c">
+  <title>Memoriz Catering | Premium Catering & Delicacies</title>
+
+  <!-- Favicon using client logo link -->
+  <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/dnciovhw0/image/upload/v1782053194/353770778_642740861079233_6333473554558402940_n_wmhekl.jpg">
 
   <!-- Google Fonts: Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,21 +23,12 @@
 </head>
 <body>
 
-  <!-- Loading Screen Overlay -->
-  <div id="loading-screen" class="loading-screen">
-    <div class="loader-container">
-      <img src="https://res.cloudinary.com/dnciovhw0/image/upload/v1781156921/imageedit_2_8486706764_xmb10l.png" alt="Raisins Bakery Logo" class="loader-logo">
-      <div class="spinner"></div>
-      <p class="loader-text">Preparing the menu...</p>
-    </div>
-  </div>
-
   <!-- Header / Navigation Bar -->
   <header class="main-header">
     <div class="header-container">
       <div class="logo-wrapper">
-        <img src="https://res.cloudinary.com/dnciovhw0/image/upload/v1781156921/imageedit_2_8486706764_xmb10l.png" alt="Raisins Logo" class="restaurant-logo-header">
-        <span class="brand-name">Raisins</span>
+        <img src="https://res.cloudinary.com/dnciovhw0/image/upload/v1782053194/353770778_642740861079233_6333473554558402940_n_wmhekl.jpg" alt="Memoriz Logo" class="restaurant-logo-header">
+        <span class="brand-name">Memoriz Catering</span>
       </div>
       <div class="cart-trigger" id="cart-nav-btn" aria-label="View Cart">
         <i class="ri-shopping-bag-3-line"></i>
@@ -48,10 +42,10 @@
     <div class="hero-bg-overlay"></div>
     <div class="hero-content">
       <div class="hero-logo-box">
-        <img src="https://res.cloudinary.com/dnciovhw0/image/upload/v1781156921/imageedit_2_8486706764_xmb10l.png" alt="Raisins Restaurant Logo" class="hero-logo">
+        <img src="https://res.cloudinary.com/dnciovhw0/image/upload/v1782053194/353770778_642740861079233_6333473554558402940_n_wmhekl.jpg" alt="Memoriz Catering Logo" class="hero-logo">
       </div>
-      <h1 class="hero-title">Raisins Bakery & Restaurant</h1>
-      <p class="hero-subtitle">Premium artisanal bakery & smoky African delicacies crafted with precision.</p>
+      <h1 class="hero-title">Memoriz Catering</h1>
+      <p class="hero-subtitle">Premium catering and delicious delicacies crafted with precision.</p>
       <div class="hero-actions">
         <a href="#menu-catalog" class="btn btn-primary btn-hero">
           <i class="ri-restaurant-2-line"></i> View Menu
@@ -63,6 +57,7 @@
   <!-- Content Section -->
   <main class="content-wrapper">
 
+    <!-- 1. Menu & Ordering Section -->
     <!-- Search & Categories Section -->
     <section class="menu-controls" id="menu-catalog">
       <div class="search-bar-container">
@@ -93,6 +88,7 @@
           <div class="skeleton-card"></div>
         </div>
       </div>
+      <div id="see-more-container" class="see-more-container"></div>
     </section>
 
     <!-- Order & Cart Section -->
@@ -118,34 +114,15 @@
         <!-- Divider -->
         <hr class="section-divider">
 
-        <!-- Checkout Form & Dynamic Shipping Engine -->
+        <!-- Checkout Form & Dynamic Order Details -->
         <div class="checkout-form-container">
-          <h3 class="form-title">Delivery Details</h3>
+          <h3 class="form-title">Order Details</h3>
           <form id="checkout-form" onsubmit="event.preventDefault();">
             <div class="form-group">
               <label for="customer-name">Full Name <span class="required">*</span></label>
               <div class="input-wrapper">
                 <i class="ri-user-3-line input-icon"></i>
                 <input type="text" id="customer-name" placeholder="John Doe" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="delivery-zone">Delivery Neighborhood <span class="required">*</span></label>
-              <div class="input-wrapper">
-                <i class="ri-map-pin-2-line input-icon"></i>
-                <select id="delivery-zone" required>
-                  <option value="" disabled selected>Select your neighborhood...</option>
-                  <!-- Populated by app.js from tab 2 of Google Sheets -->
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="delivery-address">Street Address <span class="required">*</span></label>
-              <div class="input-wrapper">
-                <i class="ri-home-4-line input-icon"></i>
-                <textarea id="delivery-address" rows="3" placeholder="Apartment, building, block, and street description..." required></textarea>
               </div>
             </div>
           </form>
@@ -156,10 +133,6 @@
           <div class="summary-row">
             <span>Basket Subtotal</span>
             <span id="summary-subtotal">₦0.00</span>
-          </div>
-          <div class="summary-row">
-            <span>Delivery Fee</span>
-            <span id="summary-delivery">₦0.00</span>
           </div>
           <hr class="summary-divider">
           <div class="summary-row grand-total-row">
@@ -173,6 +146,201 @@
           <i class="ri-whatsapp-line"></i> SEND ORDER TO WHATSAPP
         </button>
       </div>
+    </section>
+
+    <!-- Divider -->
+    <hr class="section-divider">
+
+    <!-- 2. Catering Services Section -->
+    <!-- Info Header -->
+    <section class="catering-info-section" id="catering-services">
+      <h2 class="section-title"><i class="ri-restaurant-line"></i> Premium Event Catering</h2>
+      <p class="section-subtitle">Make your occasions unforgettable with our professional food tray designs, gourmet proteins, and artisanal small chops customized for your guest size.</p>
+    </section>
+
+    <!-- Catering Package Cards -->
+    <section class="catering-packages-section">
+      <h3 class="catering-group-title"><i class="ri-price-tag-3-line"></i> Guest Packages</h3>
+      <div class="packages-grid">
+        
+        <!-- 50 Guests -->
+        <div class="package-card">
+          <div class="package-icon-box">
+            <i class="ri-team-line"></i>
+          </div>
+          <h4 class="package-title">50 Guests</h4>
+          <span class="package-subtitle">Intimate Gatherings</span>
+          <div class="package-price-range">From ₦180k - ₦300k</div>
+          <ul class="package-features">
+            <li><i class="ri-checkbox-circle-fill"></i> 3 Protein Options</li>
+            <li><i class="ri-checkbox-circle-fill"></i> 2 Rice Varieties</li>
+            <li><i class="ri-checkbox-circle-fill"></i> Basic Small Chops</li>
+          </ul>
+        </div>
+
+        <!-- 100 Guests (Most Popular) -->
+        <div class="package-card featured">
+          <div class="featured-badge">MOST POPULAR</div>
+          <div class="package-icon-box">
+            <i class="ri-sparkling-fill"></i>
+          </div>
+          <h4 class="package-title">100 Guests</h4>
+          <span class="package-subtitle">Standard Celebrations</span>
+          <div class="package-price-range">From ₦350k - ₦600k</div>
+          <ul class="package-features">
+            <li><i class="ri-checkbox-circle-fill"></i> 5 Protein Options</li>
+            <li><i class="ri-checkbox-circle-fill"></i> 3 Rice Varieties</li>
+            <li><i class="ri-checkbox-circle-fill"></i> Premium Small Chops</li>
+            <li><i class="ri-checkbox-circle-fill"></i> 1 Heritage Salad</li>
+          </ul>
+        </div>
+
+        <!-- 200 Guests -->
+        <div class="package-card">
+          <div class="package-icon-box">
+            <i class="ri-theater-fill"></i>
+          </div>
+          <h4 class="package-title">200 Guests</h4>
+          <span class="package-subtitle">Grand Occasions</span>
+          <div class="package-price-range">From ₦700k - ₦1.2M</div>
+          <ul class="package-features">
+            <li><i class="ri-checkbox-circle-fill"></i> Unlimited Proteins</li>
+            <li><i class="ri-checkbox-circle-fill"></i> Full Buffet Setup</li>
+            <li><i class="ri-checkbox-circle-fill"></i> Dessert Station</li>
+            <li><i class="ri-checkbox-circle-fill"></i> Waiter Service</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Dish Tiers Section -->
+    <section class="dish-tiers-section">
+      <h3 class="catering-group-title"><i class="ri-list-check-3"></i> Dish Tiers</h3>
+      <p class="section-description-text">Customize your menu complexity based on your guest flow and culinary vision.</p>
+      <div class="disclaimer-alert">
+        <i class="ri-information-line"></i>
+        <span>Prices subject to market fluctuations</span>
+      </div>
+
+      <div class="tiers-list">
+        <!-- Lite Tier (12 Dishes) -->
+        <div class="tier-row">
+          <div class="tier-number-badge">12</div>
+          <div class="tier-details">
+            <h4 class="tier-name">Lite Tier</h4>
+            <span class="tier-subtitle">Ideal for 80-120 Guests</span>
+            <p class="tier-desc">Includes starters, main course staples, and basic sides.</p>
+          </div>
+        </div>
+
+        <!-- Standard Tier (15 Dishes) -->
+        <div class="tier-row">
+          <div class="tier-number-badge">15</div>
+          <div class="tier-details">
+            <h4 class="tier-name">Standard Tier</h4>
+            <span class="tier-subtitle">Ideal for 120-180 Guests</span>
+            <p class="tier-desc">Balanced variety with signature Nigerian delicacies.</p>
+          </div>
+        </div>
+
+        <!-- Grand Tier (20 Dishes, Featured/Highlighted) -->
+        <div class="tier-row featured">
+          <div class="tier-number-badge highlight">20</div>
+          <div class="tier-details">
+            <h4 class="tier-name">Grand Tier</h4>
+            <span class="tier-subtitle">Ideal for 180-250+ Guests</span>
+            <p class="tier-desc">The ultimate Memoriz experience. Extensive menu including swallows, local salads, and gourmet proteins.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plan Your Event Form -->
+    <section class="planner-form-section">
+      <div class="form-header">
+        <h3 class="form-title">Plan Your Event</h3>
+        <p class="form-subtitle">Complete the details below for a customized quote.</p>
+      </div>
+
+      <form id="catering-planner-form" onsubmit="event.preventDefault();">
+        <!-- Guest Count -->
+        <div class="form-group">
+          <label for="catering-guest-count">Estimated Guest Count</label>
+          <div class="input-wrapper">
+            <i class="ri-group-line input-icon"></i>
+            <input type="number" id="catering-guest-count" placeholder="0" min="0" required>
+          </div>
+        </div>
+
+        <!-- Event Type (Chips) -->
+        <div class="form-group">
+          <label>Event Type <span class="required">*</span></label>
+          <div class="chips-container" id="event-type-chips">
+            <button type="button" class="chip-btn" data-value="Weddings">Weddings</button>
+            <button type="button" class="chip-btn" data-value="Birthdays">Birthdays</button>
+            <button type="button" class="chip-btn" data-value="Corporate Events">Corporate Events</button>
+            <button type="button" class="chip-btn" data-value="Funerals">Funerals</button>
+            <button type="button" class="chip-btn" data-value="Anniversaries">Anniversaries</button>
+            <button type="button" class="chip-btn" id="chip-btn-other" data-value="Other">Other</button>
+          </div>
+          <!-- Custom Event Type input -->
+          <div class="input-wrapper hidden" id="custom-event-type-wrapper" style="margin-top: 10px;">
+            <i class="ri-edit-line input-icon"></i>
+            <input type="text" id="catering-custom-event-type" placeholder="Specify event type...">
+          </div>
+        </div>
+
+        <!-- Additional Services (Checkboxes) -->
+        <div class="form-group">
+          <label>Additional Services Required</label>
+          <div class="checkbox-grid">
+            
+            <label class="custom-checkbox-row">
+              <input type="checkbox" name="catering-services" value="Event Planning" class="checkbox-native">
+              <span class="checkbox-indicator"></span>
+              <span class="checkbox-label">Event Planning</span>
+            </label>
+
+            <label class="custom-checkbox-row">
+              <input type="checkbox" name="catering-services" value="Bar Services" class="checkbox-native">
+              <span class="checkbox-indicator"></span>
+              <span class="checkbox-label">Bar Services</span>
+            </label>
+
+            <label class="custom-checkbox-row">
+              <input type="checkbox" name="catering-services" value="Decor & Draping" class="checkbox-native">
+              <span class="checkbox-indicator"></span>
+              <span class="checkbox-label">Decor & Draping</span>
+            </label>
+
+            <label class="custom-checkbox-row">
+              <input type="checkbox" name="catering-services" value="Table & Chair Rental" class="checkbox-native">
+              <span class="checkbox-indicator"></span>
+              <span class="checkbox-label">Table & Chair Rental</span>
+            </label>
+
+            <label class="custom-checkbox-row">
+              <input type="checkbox" name="catering-services" value="Chaffing Dishes Rental" class="checkbox-native">
+              <span class="checkbox-indicator"></span>
+              <span class="checkbox-label">Chaffing Dishes Rental</span>
+            </label>
+
+            <label class="custom-checkbox-row">
+              <input type="checkbox" name="catering-services" value="Waiters & Kitchen Staff" class="checkbox-native">
+              <span class="checkbox-indicator"></span>
+              <span class="checkbox-label">Waiters & Kitchen Staff</span>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="button" class="btn btn-catering-submit btn-block" id="catering-submit-btn">
+          <i class="ri-whatsapp-line"></i> Request Catering Quote via WhatsApp
+        </button>
+
+      </form>
     </section>
 
   </main>
@@ -201,36 +369,8 @@
       
       <p class="modal-item-description" id="modal-item-description">Legendary description of premium culinary craftsmanship.</p>
 
-      <!-- Scrollable Customization Groups -->
-      <div class="customization-scroll-body">
-        
-        <!-- Portion Size Selector (Radio Buttons) -->
-        <div class="custom-group" id="size-group-container">
-          <h4 class="custom-group-title">Select Portion Size <span class="required">*</span></h4>
-          <div class="radio-selector-list" id="modal-sizes-list">
-            <!-- Populated dynamically: Portion Size Radios -->
-          </div>
-        </div>
-
-        <!-- Custom Protein Selector (Horizontal Scroll Chips) -->
-        <div class="custom-group" id="protein-group-container">
-          <h4 class="custom-group-title">Choose Protein Addition <span class="status-msg">(Select One)</span></h4>
-          <div class="protein-scroll-wrapper">
-            <div class="protein-list" id="modal-proteins-list">
-              <!-- Populated dynamically: Protein Chips -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Extra Toppings List with Addition Increments -->
-        <div class="custom-group" id="topping-group-container">
-          <h4 class="custom-group-title">Add Extra Toppings <span class="status-msg">(Optional)</span></h4>
-          <div class="toppings-list" id="modal-toppings-list">
-            <!-- Populated dynamically: Toppings list with '+' / '-' -->
-          </div>
-        </div>
-
-      </div>
+      <!-- Scrollable Customization Groups (Populated dynamically) -->
+      <div class="customization-scroll-body"></div>
 
       <!-- Sticky Bottom Total & Control Widget -->
       <div class="bottom-sheet-footer">
